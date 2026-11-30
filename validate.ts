@@ -19,14 +19,14 @@ console.log(err.length?err:'OK');
 const pos=[0,0,0,0]; for (const b of BOOKS) for (const s of b.sections) for (const t of s.texts) for (const k of t.tasks) if (k.type==='mcq') pos[k.answer]++;
 console.log('mcq answer positions', pos);
 import { EXTRAS } from './src/data/extras';
-import { GOALS, QUARTER_GOALS } from './src/data/curriculum';
+import { GOALS, QUARTER_GOALS_BY_GRADE } from './src/data/curriculum';
 {
-  const all = BOOKS.flatMap((b) => b.sections.flatMap((s) => s.texts.map((t) => ({ s, t }))));
-  const missing = all.filter(({ s, t }) => s.quarter && !EXTRAS[t.id]).map(({ t }) => t.id);
+  const all = BOOKS.flatMap((b) => b.sections.flatMap((s) => s.texts.map((t) => ({ b, s, t }))));
+  const missing = all.filter(({ b, s, t }) => b.grade === 3 && s.quarter && !EXTRAS[t.id]).map(({ t }) => t.id);
   const orphan = Object.keys(EXTRAS).filter((k) => !all.some(({ t }) => t.id === k));
   console.log('extras missing', missing, 'orphan', orphan);
   const sk: Record<number, number> = {}; const gc: Record<string, number> = {}; const badGoal: string[] = [];
-  for (const { s, t } of all) for (const k of t.tasks) { sk[k.skill] = (sk[k.skill] || 0) + 1; gc[k.goal!] = (gc[k.goal!] || 0) + 1;
-    if (s.quarter && (!GOALS[k.goal!] || !QUARTER_GOALS[s.quarter!].includes(k.goal!))) badGoal.push(k.id + ':' + k.goal + ':q' + s.quarter); }
+  for (const { b, s, t } of all) for (const k of t.tasks) { sk[k.skill] = (sk[k.skill] || 0) + 1; gc[k.goal!] = (gc[k.goal!] || 0) + 1;
+    if (s.quarter && (!GOALS[k.goal!] || !QUARTER_GOALS_BY_GRADE[b.grade][s.quarter!].includes(k.goal!) || !k.goal!.startsWith(b.grade + '.'))) badGoal.push(k.id + ':' + k.goal + ':q' + s.quarter); }
   console.log('skills', sk); console.log('goals', gc); console.log('goal not in quarter', badGoal.slice(0, 20), badGoal.length);
 }

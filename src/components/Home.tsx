@@ -121,7 +121,7 @@ export function Home({ open }: { open: (id: string) => void }) {
           </select>}
           {hasQuarters && <select aria-label="Тоқсан" value={f.quarter} onChange={(e) => set({ quarter: Number(e.target.value), section: '' })}>
             <option value={0}>Барлық тоқсан</option>
-            {[1, 2, 3, 4].map((q) => <option key={q} value={q}>{q}-тоқсан</option>)}
+            {[...new Set((book?.sections ?? []).map((s) => s.quarter).filter(Boolean))].map((q) => <option key={q} value={q}>{q}-тоқсан</option>)}
           </select>}
           <select aria-label="Тарау" value={f.section} onChange={(e) => set({ section: e.target.value })}>
             <option value="">Барлық тарау</option>
@@ -137,7 +137,7 @@ export function Home({ open }: { open: (id: string) => void }) {
           </select>
           {hasQuarters && <select aria-label="Оқу мақсаты" value={f.goal} onChange={(e) => set({ goal: e.target.value })}>
             <option value="">Барлық оқу мақсаты</option>
-            {Object.keys(GOALS).map((g) => <option key={g} value={g}>{g} – {GOALS[g].slice(0, 48)}…</option>)}
+            {Object.keys(GOALS).filter((g) => g.startsWith(grade + '.')).map((g) => <option key={g} value={g}>{g} – {GOALS[g].slice(0, 48)}…</option>)}
           </select>}
           <select aria-label="Деңгей" value={f.level} onChange={(e) => set({ level: e.target.value as Level | '' })}>
             <option value="">Барлық деңгей</option>

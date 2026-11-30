@@ -9,7 +9,7 @@ import { s7 } from './s7-su';
 import { s8 } from './s8-merekeler';
 import { EXTRAS } from './extras';
 import { shuffleOptions } from './build';
-import { goalFor } from './curriculum';
+import { goalFor, goalFor4 } from './curriculum';
 import { g4s1 } from './g4-s1-otan';
 import { g4s2 } from './g4-s2-qundylyqtar';
 import { g4s3 } from './g4-s3-madeni-mura';
@@ -60,6 +60,15 @@ function prepare(s: Section): Section {
   };
 }
 
+/** 4-сынып: 1-тоқсан – 1, 2-тарау («Менің Отаным – Қазақстан», «Құндылықтар»). 3-тараудың тоқсандық мақсаттары әлі берілмеген. */
+const QUARTERS4: Record<string, number> = { [g4s1.id]: 1, [g4s2.id]: 1 };
+
+function prepare4(s: Section): Section {
+  const quarter = QUARTERS4[s.id];
+  if (!quarter) return s;
+  return { ...s, quarter, texts: s.texts.map((t) => ({ ...t, tasks: t.tasks.map((k) => ({ ...k, goal: goalFor4(k, t.genre) })) })) };
+}
+
 // Жаңа оқулық қосу: жаңа Book объектісін осы массивке тіркеңіз.
 // Бір оқулықтың бірнеше кітап бөлімі болса, әр Section-ға part нөмірін беріңіз.
 export const BOOKS: Book[] = [
@@ -71,11 +80,11 @@ export const BOOKS: Book[] = [
     sections: [s1, s2, s3, s4, s5, s6, s7, s8].map(prepare),
   },
   {
-    // 4-сынып: оқу бағдарламасы (кодтар мен тоқсандар) әлі қосылмаған — тапсырмалар кодсыз
+    // 4-сынып: 1-тоқсанның оқу мақсаттары қосылды; 3-тарау әзірге кодсыз
     id: 'adebiettik-oqu-4',
     grade: 4,
     subject: 'Әдебиеттік оқу',
     publisher: '4-сынып оқулығы (1-бөлім), «Алматыкітап баспасы», 2023',
-    sections: [g4s1, g4s2, g4s3],
+    sections: [g4s1, g4s2, g4s3].map(prepare4),
   },
 ];
