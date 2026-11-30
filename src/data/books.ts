@@ -60,13 +60,13 @@ function prepare(s: Section): Section {
   };
 }
 
-/** 4-сынып: 1-тоқсан – 1, 2-тарау («Менің Отаным – Қазақстан», «Құндылықтар»). 3-тараудың тоқсандық мақсаттары әлі берілмеген. */
-const QUARTERS4: Record<string, number> = { [g4s1.id]: 1, [g4s2.id]: 1 };
+/** 4-сынып: 1-тоқсан – 1, 2-тарау; 2-тоқсан – 3-тарау («Мәдени мұра») және 4-тарау («Мамандықтар әлемі», 2-бөлімде) */
+const QUARTERS4: Record<string, number> = { [g4s1.id]: 1, [g4s2.id]: 1, [g4s3.id]: 2 };
 
 function prepare4(s: Section): Section {
   const quarter = QUARTERS4[s.id];
   if (!quarter) return s;
-  return { ...s, quarter, texts: s.texts.map((t) => ({ ...t, tasks: t.tasks.map((k) => ({ ...k, goal: goalFor4(k, t.genre) })) })) };
+  return { ...s, quarter, texts: s.texts.map((t) => ({ ...t, tasks: t.tasks.map((k) => ({ ...k, goal: goalFor4(k, quarter, t.genre) })) })) };
 }
 
 // Жаңа оқулық қосу: жаңа Book объектісін осы массивке тіркеңіз.
@@ -80,7 +80,7 @@ export const BOOKS: Book[] = [
     sections: [s1, s2, s3, s4, s5, s6, s7, s8].map(prepare),
   },
   {
-    // 4-сынып: 1-тоқсанның оқу мақсаттары қосылды; 3-тарау әзірге кодсыз
+    // 4-сынып: 1–2-тоқсанның оқу мақсаттары қосылды
     id: 'adebiettik-oqu-4',
     grade: 4,
     subject: 'Әдебиеттік оқу',
